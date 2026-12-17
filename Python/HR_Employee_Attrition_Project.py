@@ -1,0 +1,18 @@
+import pandas as pd
+df=pd.read_csv(r"C:\Users\Khushi\Desktop\Ecommerce_Sales_Project\power bi\HR-Employee-Attrition\python\HR-Employee-Attrition.csv")
+print(df.head())
+print(df.shape)
+print(df.columns)
+print(df.isnull().sum())
+print(df.duplicated().sum())
+print(df["Attrition"].value_counts())
+attrition_rate=(df["Attrition"].value_counts(normalize=True)*100).round(2)
+print(attrition_rate)
+overtime_attrition=pd.crosstab(df["OverTime"],df["Attrition"])
+print(overtime_attrition)
+jobrole_attrition=pd.crosstab(df["JobRole"],df["Attrition"])
+print(jobrole_attrition)
+age_attrition=df[df["Attrition"]=="Yes"]["Age"]
+print(age_attrition.describe())
+income_attrition=df.groupby("Attrition")["MonthlyIncome"].mean()
+print(income_attrition)
